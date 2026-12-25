@@ -1,0 +1,1613 @@
+:root {
+  --bg: #f3f4f6;
+  --ink: #0a0c10;
+  --ink-secondary: #525a68;
+  --ink-tertiary: #7e8796;
+  --white: #ffffff;
+
+  --primary-red: #e83828;
+  --primary-blue: #194bff;
+  --primary-yellow: #ffd200;
+
+  --hairline: rgba(10, 12, 16, 0.1);
+  --hairline-light: rgba(255, 255, 255, 0.16);
+
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display-sc: 'Bricolage Grotesque Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body-sc: 'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display-tc: 'Bricolage Grotesque Variable', 'Noto Sans TC Variable', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-body-tc: 'DM Sans Variable', 'Noto Sans TC Variable', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --container-max: 1420px;
+  --gutter: clamp(1.35rem, 4.2vw, 3.75rem);
+  --header-height: 4.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body.is-menu-open {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: var(--primary-yellow);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.motion-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.title-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.title-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Global Kinetic Chrome — 3px Scroll Progress Line & Opening Optical Slit
+   -------------------------------------------------------------------------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 100;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform, background-color;
+  transition: background-color 280ms var(--ease-out-quart);
+}
+
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+}
+
+.intro-curtain-band {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.intro-curtain-band--ink {
+  background-color: var(--ink);
+  z-index: 2;
+}
+
+.intro-curtain-band--yellow {
+  background-color: var(--primary-yellow);
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Header — Adaptive-polarity translucent daylight chrome
+   -------------------------------------------------------------------------- */
+html[lang='zh-CN'] {
+  --font-display: var(--font-display-sc);
+  --font-body: var(--font-body-sc);
+}
+
+html[lang='zh-TW'] {
+  --font-display: var(--font-display-tc);
+  --font-body: var(--font-body-tc);
+}
+
+/* Editorial CJK Typographic Calibration (Hero stays pure English display face) */
+html:not([lang='en']) .studio-statement {
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  max-width: 19ch;
+}
+
+.studio-statement .word-span--gap {
+  margin-inline-end: 0.24em;
+}
+
+html:not([lang='en']) .philosophy-title {
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+html:not([lang='en']) .philosophy-copy {
+  max-width: 39ch;
+}
+
+html:not([lang='en']) .philosophy-line {
+  font-size: clamp(1.18rem, 2.05vw, 1.92rem);
+  line-height: 1.54;
+  letter-spacing: 0;
+  text-wrap: normal;
+}
+
+html:not([lang='en']) .section-title {
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+html:not([lang='en']) .work-feature-title {
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+html:not([lang='en']) .nav-link {
+  letter-spacing: 0.015em;
+}
+
+/* Silky Emil micro-blur crossfade during live language switching */
+main section:not(#hero) .container,
+.site-footer .container {
+  transition: opacity 160ms ease, filter 160ms ease;
+}
+
+body.is-lang-switching main section:not(#hero) .container,
+body.is-lang-switching .site-footer .container {
+  opacity: 0.28;
+  filter: blur(2.5px);
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  background-color: transparent;
+  transition:
+    color 260ms var(--ease-out-quart),
+    background-color 280ms var(--ease-out-quart),
+    backdrop-filter 280ms var(--ease-out-quart);
+}
+
+.site-header.is-scrolled {
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.site-header[data-theme='light'].is-scrolled {
+  background-color: rgba(243, 244, 246, 0.78);
+  color: var(--ink);
+}
+
+.site-header[data-theme='cobalt'] {
+  color: var(--white);
+}
+
+.site-header[data-theme='cobalt'].is-scrolled {
+  background-color: rgba(25, 75, 255, 0.78);
+}
+
+.site-header[data-theme='dark'] {
+  color: var(--white);
+}
+
+.site-header[data-theme='dark'].is-scrolled {
+  background-color: rgba(10, 12, 16, 0.78);
+}
+
+.site-header[data-theme='yellow'] {
+  color: var(--ink);
+}
+
+.site-header[data-theme='yellow'].is-scrolled {
+  background-color: rgba(255, 210, 0, 0.84);
+}
+
+.site-header.is-menu-active {
+  color: var(--white);
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.header-inner {
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.wordmark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  transition: opacity 180ms ease;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 1.85rem);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.35rem, 2.8vw, 2.5rem);
+}
+
+.header-divider {
+  width: 1px;
+  height: 14px;
+  background-color: currentColor;
+  opacity: 0.24;
+  flex-shrink: 0;
+}
+
+/* Ultra-restrained typographic language switcher (Zero boxy pills or dropdowns) */
+.lang-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 0.25rem;
+}
+
+.lang-btn {
+  font-family: 'Bricolage Grotesque Variable', 'Noto Sans TC Variable', 'Noto Sans SC Variable', -apple-system, sans-serif;
+  font-size: 0.90625rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  opacity: 0.56;
+  padding-block: 0.2rem;
+  transition: opacity 180ms ease, transform 130ms var(--ease-out-quart);
+}
+
+.lang-btn[aria-pressed='true'] {
+  opacity: 1;
+}
+
+.lang-btn:active {
+  transform: scale(0.93);
+}
+
+.lang-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: currentColor;
+  pointer-events: none;
+  will-change: transform, width;
+  transition:
+    transform 300ms var(--ease-out-expo),
+    width 300ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-btn:hover {
+    opacity: 1;
+  }
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0.72;
+  padding-block: 0.35rem;
+  transition: opacity 180ms ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08rem;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+.nav-link.is-active {
+  opacity: 1;
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.mobile-menu-trigger {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  padding-block: 0.35rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover {
+    opacity: 0.68;
+  }
+
+  .nav-link:hover {
+    opacity: 1;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Mobile Full-Screen Kinetic Navigation Overlay */
+.mobile-nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: var(--ink);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-height) + 2rem) var(--gutter) 3rem;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    clip-path 420ms var(--ease-out-expo),
+    visibility 0ms linear 420ms;
+}
+
+.mobile-nav-overlay.is-open {
+  clip-path: inset(0 0 0% 0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    clip-path 480ms var(--ease-out-expo),
+    visibility 0ms linear 0ms;
+}
+
+.mobile-nav-graphic {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(80vw, 360px);
+  height: min(80vw, 360px);
+  pointer-events: none;
+}
+
+.mobile-nav-graphic svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mobile-nav-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.mobile-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.65rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mobile-lang-btn {
+  position: relative;
+  font-family: 'Bricolage Grotesque Variable', 'Noto Sans TC Variable', 'Noto Sans SC Variable', -apple-system, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.52);
+  padding-bottom: 0.28rem;
+  transition: color 180ms ease, transform 130ms var(--ease-out-quart);
+}
+
+.mobile-lang-btn[aria-pressed='true'] {
+  color: var(--primary-yellow);
+}
+
+.mobile-lang-btn[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--primary-yellow);
+}
+
+.mobile-lang-btn:active {
+  transform: scale(0.95);
+}
+
+.mobile-nav-link {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 11vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  color: var(--white);
+  transition: color 180ms ease;
+}
+
+.mobile-nav-link:active {
+  color: var(--primary-yellow);
+}
+
+.mobile-nav-link-inner {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 420ms var(--ease-out-expo);
+}
+
+.mobile-nav-overlay.is-open .mobile-nav-link-inner {
+  transform: translateY(0);
+}
+
+.mobile-nav-overlay.is-open .mobile-nav-link:nth-child(1) .mobile-nav-link-inner {
+  transition-delay: 80ms;
+}
+.mobile-nav-overlay.is-open .mobile-nav-link:nth-child(2) .mobile-nav-link-inner {
+  transition-delay: 130ms;
+}
+.mobile-nav-overlay.is-open .mobile-nav-link:nth-child(3) .mobile-nav-link-inner {
+  transition-delay: 170ms;
+}
+.mobile-nav-overlay.is-open .mobile-nav-link:nth-child(4) .mobile-nav-link-inner {
+  transition-delay: 205ms;
+}
+
+/* --------------------------------------------------------------------------
+   Room 1: Hero — Refined Slightly Smaller & Lower Monumental Display + 3D Stage
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1120px;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, var(--container-max));
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-top: clamp(8.2rem, 20.5svh, 13.5rem);
+  pointer-events: none;
+}
+
+.hero-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.15rem, min(11.6vw, 18.6svh), 11.6rem);
+  font-weight: 800;
+  line-height: 0.87;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  font-variation-settings: 'opsz' 96, 'wdth' 100;
+  color: var(--ink);
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: opacity 260ms var(--ease-out-quart);
+}
+
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+.hero-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.hero.is-webgl-active .hero-display {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Room 2: Studio — Pure Klein Cobalt Blue + Interactive Keyword-Coupled Orbital
+   -------------------------------------------------------------------------- */
+.studio-section {
+  position: relative;
+  background-color: var(--primary-blue);
+  color: var(--white);
+  padding-block: clamp(7rem, 15vw, 13rem);
+  overflow: hidden;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+}
+
+.studio-copy-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.15rem;
+}
+
+.studio-accent-bar {
+  width: clamp(4rem, 8vw, 6.75rem);
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--primary-yellow);
+  transform-origin: left center;
+}
+
+.studio-statement {
+  margin: 0;
+  max-width: 21ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 4.1vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'opsz' 48;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.studio-statement .word-span {
+  display: inline-block;
+  will-change: opacity, transform;
+}
+
+/* Clever interactive keywords that physically morph the right-hand kinetic sculpture */
+.studio-statement .word-trigger {
+  position: relative;
+  display: inline-block;
+  color: var(--primary-yellow);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-quart), color 180ms ease;
+}
+
+.studio-statement .word-trigger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.04em;
+  height: 2.5px;
+  background-color: rgba(255, 210, 0, 0.45);
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-out-expo), background-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-statement .word-trigger:hover::after,
+  .studio-statement .word-trigger.is-triggered::after {
+    background-color: var(--white);
+    transform: scaleX(1);
+  }
+}
+
+.studio-statement .word-trigger.is-triggered {
+  color: var(--white);
+}
+
+.studio-kinetic-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.studio-orbital-btn {
+  display: block;
+  width: min(100%, 440px);
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out-quart);
+}
+
+.studio-orbital-btn:active {
+  transform: scale(0.97);
+}
+
+.studio-orbital-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Room 3: Philosophy — Traversing the Fantasy (Playable 3D Gyroscope Portal)
+   -------------------------------------------------------------------------- */
+.philosophy-section {
+  position: relative;
+  background-color: var(--ink);
+  color: var(--white);
+  min-height: clamp(640px, 88svh, 920px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(5.5rem, 11vw, 9.5rem);
+  overflow: hidden;
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.philosophy-copy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.75rem, 3.4vw, 2.65rem);
+}
+
+.philosophy-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 6.2vw, 5.85rem);
+  font-weight: 800;
+  letter-spacing: -0.048em;
+  line-height: 0.9;
+  color: var(--white);
+}
+
+.philosophy-rule {
+  width: clamp(4.25rem, 9vw, 8.5rem);
+  height: 5px;
+  border-radius: 3px;
+  background-color: var(--primary-red);
+  transform-origin: left center;
+}
+
+.philosophy-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 34ch;
+}
+
+.philosophy-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.35vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.026em;
+  color: rgba(255, 255, 255, 0.94);
+  text-wrap: balance;
+}
+
+.philosophy-line:first-child {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.philosophy-line .phil-accent {
+  color: var(--primary-yellow);
+  font-weight: 700;
+}
+
+.philosophy-portal-col {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 60svh, 620px);
+}
+
+.traversal-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+.traversal-canvas.is-hovering-portal {
+  cursor: grab;
+}
+
+.traversal-canvas.is-dragging-portal {
+  cursor: grabbing;
+  touch-action: none;
+}
+
+/* --------------------------------------------------------------------------
+   Room 4: Members — Giant 3D Badge Left + Ultra-Fluid Animated Profile Right
+   -------------------------------------------------------------------------- */
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  color: var(--ink);
+}
+
+.members-section {
+  position: relative;
+  background-color: var(--bg);
+  color: var(--ink);
+  padding-top: 0;
+  padding-bottom: clamp(5.5rem, 11vw, 9rem);
+  overflow: hidden;
+}
+
+.members-graphic-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gm-mem-accent-arc {
+  transition: stroke 360ms var(--ease-out-quart);
+}
+
+.members-watermark {
+  position: absolute;
+  right: -2vw;
+  bottom: 4%;
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 16vw, 17rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  color: rgba(10, 12, 16, 0.045);
+  user-select: none;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.members-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5.5rem);
+}
+
+.members-stage-col {
+  position: relative;
+  width: 100%;
+}
+
+.lanyard-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(660px, 84svh, 860px);
+}
+
+.lanyard-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+.lanyard-canvas.is-hovering-badge {
+  cursor: grab;
+}
+
+.lanyard-canvas.is-dragging-badge {
+  cursor: grabbing;
+  touch-action: none;
+}
+
+.members-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 4.2vw, 3.5rem);
+  padding-top: clamp(5.5rem, 11svh, 8.25rem);
+  padding-bottom: 1.5rem;
+}
+
+.members-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+}
+
+.member-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 0.55rem;
+}
+
+.switcher-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--primary-blue);
+  pointer-events: none;
+  will-change: transform, width, background-color;
+  transition:
+    transform 360ms var(--ease-out-expo),
+    width 360ms var(--ease-out-expo),
+    background-color 260ms var(--ease-out-quart);
+}
+
+.member-switch-btn {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-tertiary);
+  transition: color 200ms var(--ease-out-quart), transform 130ms var(--ease-out-quart);
+}
+
+.member-switch-btn[aria-selected='true'] {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .member-switch-btn:hover {
+    color: var(--ink);
+  }
+}
+
+.member-switch-btn:active {
+  transform: scale(0.96);
+}
+
+.member-profile {
+  display: flex;
+  flex-direction: column;
+  min-height: 390px;
+}
+
+.profile-role-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.profile-role-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--primary-blue);
+  transition: background-color 260ms var(--ease-out-quart);
+}
+
+.profile-role {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.profile-name-mask,
+.profile-alias-mask {
+  overflow: hidden;
+}
+
+.profile-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 4.8vw, 4.35rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  color: var(--ink);
+  will-change: transform, opacity;
+}
+
+.profile-alias {
+  margin: 0.55rem 0 0;
+  min-height: 1.6rem;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink-secondary);
+  will-change: transform, opacity;
+}
+
+.profile-specs {
+  margin: clamp(1.75rem, 3.2vw, 2.5rem) 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.95rem;
+  border-top: 1px solid var(--hairline);
+  will-change: transform, opacity;
+}
+
+.spec-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1.5px;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spec-row:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+.spec-row:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.spec-row dt {
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.profile-controls {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  margin-top: 2rem;
+}
+
+.kinetic-link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  padding-bottom: 0.28rem;
+  transition: opacity 180ms ease;
+}
+
+.kinetic-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--ink);
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kinetic-link:hover::after {
+    transform: scaleX(0.35);
+    transform-origin: right center;
+  }
+}
+
+.kinetic-link:active {
+  transform: scale(0.95);
+}
+
+.members-note {
+  margin: 0;
+  font-size: 0.96875rem;
+  color: var(--ink-secondary);
+  max-width: 40ch;
+}
+
+/* --------------------------------------------------------------------------
+   Room 5: Works — Pure Signal Yellow Exhibition Gallery (Zero Boxy Frames)
+   -------------------------------------------------------------------------- */
+.works-section {
+  position: relative;
+  background-color: var(--primary-yellow);
+  color: var(--ink);
+  padding-top: calc(var(--header-height) + clamp(3rem, 6.5vw, 5.5rem));
+  padding-bottom: clamp(5.5rem, 11vw, 9.5rem);
+  overflow: hidden;
+}
+
+.works-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+  border-bottom: 1px solid rgba(10, 12, 16, 0.16);
+}
+
+.works-rotor-svg {
+  width: clamp(4.5rem, 8.5vw, 7.25rem);
+  height: auto;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.works-body {
+  margin-top: clamp(2.5rem, 5vw, 4.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 7vw, 6rem);
+}
+
+.works-empty {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.45rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.24;
+  color: rgba(10, 12, 16, 0.74);
+  max-width: 28ch;
+}
+
+.work-feature {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.work-feature-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.work-feature-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.work-feature-medium {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: rgba(10, 12, 16, 0.65);
+}
+
+.work-feature-summary {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(10, 12, 16, 0.76);
+  max-width: 48ch;
+}
+
+/* Asymmetric 3-still exhibition grid (Zero borders, pure image planes on Signal Yellow) */
+.work-triptych {
+  display: grid;
+  grid-template-columns: minmax(0, 1.92fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.8vw, 1.5rem);
+}
+
+.work-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--ink);
+  cursor: zoom-in;
+  will-change: clip-path, transform;
+  transition: transform 180ms var(--ease-out-quart);
+}
+
+.work-shot--lead {
+  grid-row: 1 / -1;
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 360px;
+}
+
+.work-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+  transition: transform 540ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-shot:hover img {
+    transform: scale(1.038);
+  }
+}
+
+.work-shot:active {
+  transform: scale(0.985);
+}
+
+/* Pure Carbon Black Full-Screen Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background-color: rgba(10, 12, 16, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out-quart);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.5rem;
+  right: var(--gutter);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  padding: 0.45rem 0.2rem;
+  transition: color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-close:hover {
+    color: var(--primary-yellow);
+  }
+}
+
+.lightbox-img {
+  max-width: min(94vw, 1360px);
+  max-height: 84svh;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  transform: scale(0.95);
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.lightbox.is-open .lightbox-img {
+  transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   Footer — Pure Carbon Black: Join Us -> nekodevworks@gmail.com + Copyright
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--ink);
+  color: var(--white);
+  padding-top: clamp(5rem, 11vw, 8.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.footer-join {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.join-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary-yellow);
+}
+
+.join-mail-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem 2.25rem;
+  max-width: 100%;
+}
+
+.join-email {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 4.6vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  line-height: 1.05;
+  color: var(--white);
+  word-break: break-word;
+  padding-bottom: 0.14em;
+  transition: color 200ms ease;
+}
+
+.join-email::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--primary-yellow);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 340ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .join-email:hover {
+    color: var(--primary-yellow);
+  }
+
+  .join-email:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.join-copy {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.56);
+  padding-bottom: 0.2rem;
+  transition: color 180ms ease;
+}
+
+.join-copy::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  opacity: 0.5;
+  transition: opacity 180ms ease;
+}
+
+.join-copy-text {
+  display: inline-block;
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.join-copy-text.is-morphing {
+  opacity: 0.35;
+  filter: blur(2.5px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .join-copy:hover {
+    color: var(--white);
+  }
+
+  .join-copy:hover::after {
+    opacity: 1;
+  }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline-light);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--white);
+}
+
+.footer-copy {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive & Portrait Art Direction
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .studio-grid,
+  .philosophy-grid,
+  .members-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-grid {
+    gap: 2.75rem;
+  }
+
+  .studio-orbital-btn {
+    width: min(68vw, 280px);
+  }
+
+  .philosophy-grid {
+    gap: 2rem;
+  }
+
+  .philosophy-portal-col {
+    height: clamp(340px, 46svh, 440px);
+  }
+
+  .members-shell {
+    gap: 0.5rem;
+  }
+
+  .lanyard-stage {
+    height: clamp(460px, 56svh, 580px);
+  }
+
+  .members-info-col {
+    padding-top: 0.5rem;
+    gap: 1.85rem;
+  }
+
+  .member-profile {
+    min-height: 315px;
+  }
+
+  .work-triptych {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .work-shot--lead {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  .hero {
+    height: 100svh;
+    min-height: 640px;
+  }
+
+  .hero-stage {
+    padding-top: clamp(9.2rem, 21.5svh, 13.5rem);
+  }
+
+  .hero-display {
+    font-size: clamp(3.2rem, 14.5vw, 6.5rem);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+  }
+
+  .studio-statement {
+    font-size: clamp(1.85rem, 7vw, 3.1rem);
+    max-width: 19ch;
+  }
+
+  .philosophy-section {
+    min-height: 82svh;
+    padding-top: calc(var(--header-height) + 2.5rem);
+    padding-bottom: 5rem;
+  }
+
+  .philosophy-title {
+    font-size: clamp(2.35rem, 10vw, 4.1rem);
+  }
+
+  .philosophy-line {
+    font-size: clamp(1.25rem, 5vw, 1.8rem);
+  }
+
+  .works-section {
+    min-height: 66svh;
+    padding-top: calc(var(--header-height) + 2.5rem);
+    padding-bottom: 5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --gutter: 1.25rem;
+    --header-height: 4.25rem;
+  }
+
+  .site-nav,
+  .header-divider,
+  .lang-switcher {
+    display: none;
+  }
+
+  .mobile-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .members-watermark {
+    font-size: clamp(4.5rem, 20vw, 7rem);
+    bottom: 2%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility — Reduced Motion & Reduced Transparency
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    display: none;
+  }
+
+  .nav-link::after,
+  .switcher-bar,
+  .lang-indicator,
+  .kinetic-link::after,
+  .mobile-nav-overlay,
+  .mobile-nav-link-inner,
+  .spec-row::before,
+  .join-email::after,
+  main section:not(#hero) .container,
+  .site-footer .container {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header.is-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
