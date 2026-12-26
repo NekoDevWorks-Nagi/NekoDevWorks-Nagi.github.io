@@ -333,7 +333,7 @@ function renderLocaleDom(locale, { isInitial = false } = {}) {
   // Room 5: Works
   renderWorksSection(locale);
 
-  // Footer
+  // Footer & Legal Modal
   const joinHeadingEl = document.getElementById('join-heading');
   if (joinHeadingEl) joinHeadingEl.textContent = locale.footer.joinHeading;
 
@@ -346,8 +346,37 @@ function renderLocaleDom(locale, { isInitial = false } = {}) {
     copyTextEl.textContent = locale.footer.copy;
   }
 
+  const ghLinkEl = document.getElementById('footer-github');
+  if (ghLinkEl) {
+    ghLinkEl.textContent = locale.footer.github;
+    ghLinkEl.href = STUDIO_COMMON.githubUrl;
+  }
+
+  const topLinkEl = document.getElementById('footer-top-link');
+  if (topLinkEl) topLinkEl.textContent = locale.footer.backToTop;
+
+  const legalTriggerEl = document.getElementById('legal-trigger');
+  if (legalTriggerEl) legalTriggerEl.textContent = locale.footer.legalTrigger;
+
   const copyEl = document.getElementById('footer-copy');
-  if (copyEl) copyEl.textContent = STUDIO_COMMON.copyright;
+  if (copyEl) copyEl.textContent = locale.footer.copyright;
+
+  const legalTitleEl = document.getElementById('legal-modal-title');
+  const legalCloseEl = document.getElementById('legal-modal-close');
+  const legalListEl = document.getElementById('legal-modal-list');
+  if (legalTitleEl) legalTitleEl.textContent = locale.footer.legal.title;
+  if (legalCloseEl) legalCloseEl.textContent = locale.footer.legal.close;
+  if (legalListEl) {
+    legalListEl.innerHTML = locale.footer.legal.items
+      .map(
+        (item) => `
+        <section class="legal-item">
+          <h3 class="legal-item-heading">${item.heading}</h3>
+          <p class="legal-item-body">${item.body}</p>
+        </section>`
+      )
+      .join('');
+  }
 
   requestAnimationFrame(() => {
     positionLangIndicator(locale.lang);
@@ -697,6 +726,39 @@ function setupLightbox(lenis) {
     if (e.key === 'Escape') close();
     else if (e.key === 'ArrowRight') showIdx(activeIdx + 1);
     else if (e.key === 'ArrowLeft') showIdx(activeIdx - 1);
+  });
+}
+
+function setupLegalModal(lenis) {
+  const modal = document.getElementById('legal-modal');
+  const trigger = document.getElementById('legal-trigger');
+  const closeBtn = document.getElementById('legal-modal-close');
+  if (!modal || !trigger || !closeBtn) return;
+
+  const open = () => {
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add('is-open'));
+    if (lenis) lenis.stop();
+    closeBtn.focus();
+  };
+
+  const close = () => {
+    if (modal.hidden) return;
+    modal.classList.remove('is-open');
+    setTimeout(() => {
+      modal.hidden = true;
+    }, 220);
+    if (lenis) lenis.start();
+    trigger.focus();
+  };
+
+  trigger.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) close();
   });
 }
 
@@ -1206,6 +1268,7 @@ async function init() {
   const closeMobileMenu = setupMobileMenu(lenis);
   setupLanguageSwitchers(closeMobileMenu);
   setupLightbox(lenis);
+  setupLegalModal(lenis);
   setupJoinCopy();
 
   if (document.fonts && document.fonts.ready) {

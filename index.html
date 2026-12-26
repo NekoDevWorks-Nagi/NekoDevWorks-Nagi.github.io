@@ -241,27 +241,56 @@
       </section>
     </main>
 
-    <!-- Pure Carbon Black Footer: Join Us -> nekodevworks@gmail.com + copyright -->
+    <!-- Pure Carbon Black Compact Studio Footer -->
     <footer class="site-footer" id="join" data-header-theme="dark">
       <div class="container">
-        <div class="footer-join">
-          <h2 class="join-heading" id="join-heading">Join Us</h2>
-          <div class="join-mail-row">
-            <a href="mailto:nekodevworks@gmail.com" class="join-email magnetic" id="join-email">
-              nekodevworks@gmail.com
+        <div class="footer-top">
+          <div class="footer-join">
+            <h2 class="join-heading" id="join-heading">Get in Touch</h2>
+            <div class="join-mail-row">
+              <a href="mailto:nekodevworks@gmail.com" class="join-email magnetic" id="join-email">
+                nekodevworks@gmail.com
+              </a>
+              <button type="button" class="join-copy magnetic" id="join-copy" aria-label="Copy email address">
+                <span class="join-copy-text" id="join-copy-text">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="footer-actions">
+            <a
+              href="https://github.com/NekoDevWorks-Nagi"
+              class="footer-link magnetic"
+              id="footer-github"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
             </a>
-            <button type="button" class="join-copy magnetic" id="join-copy" aria-label="Copy email address">
-              <span class="join-copy-text" id="join-copy-text">Copy</span>
-            </button>
+            <a href="#top" class="footer-link magnetic" id="footer-top-link">Top</a>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span class="footer-brand">NekoDevWorks</span>
-          <span class="footer-copy" id="footer-copy">copyright@nekodevworks2026-2027</span>
+          <div class="footer-meta-left">
+            <span class="footer-brand">NekoDevWorks</span>
+            <button type="button" class="footer-meta-btn" id="legal-trigger">Legal &amp; Credits</button>
+          </div>
+          <span class="footer-copy" id="footer-copy">© 2026 NekoDevWorks. All rights reserved.</span>
         </div>
       </div>
     </footer>
+
+    <!-- Pure Carbon Black Legal & Credits Dialog -->
+    <div class="legal-modal" id="legal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+      <div class="legal-modal-panel">
+        <div class="legal-modal-head">
+          <h2 class="legal-modal-title" id="legal-modal-title">Legal &amp; Credits</h2>
+          <button type="button" class="legal-modal-close magnetic" id="legal-modal-close">Close</button>
+        </div>
+        <div class="legal-modal-list" id="legal-modal-list"></div>
+      </div>
+    </div>
 
     <!-- Pure Carbon Black Lightbox for inspecting renders full-screen -->
     <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">

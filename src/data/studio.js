@@ -5,7 +5,7 @@ export const STUDIO_COMMON = {
   name: 'NekoDevWorks',
   heroLines: ['WE MAKE', 'WHATEVER', 'WE WANT.'],
   email: 'nekodevworks@gmail.com',
-  copyright: 'copyright@nekodevworks2026-2027',
+  githubUrl: 'https://github.com/NekoDevWorks-Nagi',
 };
 
 /**
@@ -257,9 +257,31 @@ export const LOCALES = {
       ],
     },
     footer: {
-      joinHeading: 'Join Us',
+      joinHeading: 'Get in Touch',
       copy: 'Copy',
       copied: 'Copied.',
+      github: 'GitHub',
+      backToTop: 'Top',
+      legalTrigger: 'Legal & Credits',
+      copyright: '© 2026 NekoDevWorks. All rights reserved.',
+      legal: {
+        title: 'Legal & Credits',
+        close: 'Close',
+        items: [
+          {
+            heading: 'Copyright & Original Work',
+            body: 'All original visuals, character silhouettes, renderings, and code presented on this site are the property of NekoDevWorks unless stated otherwise. Unauthorized commercial use or redistribution is not permitted.',
+          },
+          {
+            heading: 'Privacy',
+            body: 'This is a static site. We do not collect personal data, run third-party analytics, or set tracking cookies. Only your chosen language preference is stored locally in your browser.',
+          },
+          {
+            heading: 'Open Source & CC0 Assets',
+            body: 'Built with Vite, Three.js, GSAP, Lenis, Bricolage Grotesque, DM Sans, and Noto Sans. 3D studio lighting HDRI and PBR surface textures are sourced from Poly Haven under the CC0 Public Domain license.',
+          },
+        ],
+      },
     },
   },
 
@@ -360,9 +382,31 @@ export const LOCALES = {
       ],
     },
     footer: {
-      joinHeading: '加入我們',
+      joinHeading: '聯絡我們',
       copy: '複製',
       copied: '已複製',
+      github: 'GitHub',
+      backToTop: '回到頂部',
+      legalTrigger: '版權與聲明',
+      copyright: '© 2026 NekoDevWorks. 保留所有權利。',
+      legal: {
+        title: '版權與聲明',
+        close: '關閉',
+        items: [
+          {
+            heading: '版權與原創內容',
+            body: '除另有註明外，本站所有原創視覺、角色剪影、渲染影像與程式碼皆歸 NekoDevWorks 所有，未經授權不得用於商業用途或二次分發。',
+          },
+          {
+            heading: '隱私聲明',
+            body: '本站為純靜態網站，不蒐集個人資料，亦不植入第三方統計或追蹤 Cookie，僅於瀏覽器本機保存您手動切換的語言偏好。',
+          },
+          {
+            heading: '開源與 CC0 素材致謝',
+            body: '本站採用 Vite、Three.js、GSAP、Lenis、Bricolage Grotesque、DM Sans 與 Noto Sans 建構；3D 棚拍環境光與 PBR 材質貼圖取自 Poly Haven，採 CC0 Public Domain 授權。',
+          },
+        ],
+      },
     },
   },
 
@@ -463,9 +507,31 @@ export const LOCALES = {
       ],
     },
     footer: {
-      joinHeading: '加入我们',
+      joinHeading: '联系我们',
       copy: '复制',
       copied: '已复制',
+      github: 'GitHub',
+      backToTop: '回到顶部',
+      legalTrigger: '版权与声明',
+      copyright: '© 2026 NekoDevWorks. 保留所有权利。',
+      legal: {
+        title: '版权与声明',
+        close: '关闭',
+        items: [
+          {
+            heading: '版权与原创内容',
+            body: '除另有注明外，本站所有原创视觉、角色剪影、渲染影像与代码均归 NekoDevWorks 所有，未经许可不得用于商业用途或二次分发。',
+          },
+          {
+            heading: '隐私声明',
+            body: '本站为纯静态网站，不收集个人数据，也不植入第三方统计或追踪 Cookie，仅在浏览器本地保存您手动切换的语言偏好。',
+          },
+          {
+            heading: '开源与 CC0 材质致谢',
+            body: '本站基于 Vite、Three.js、GSAP、Lenis、Bricolage Grotesque、DM Sans 与 Noto Sans 构建；3D 棚拍环境光与 PBR 材质贴图取自 Poly Haven，采用 CC0 Public Domain 授权。',
+          },
+        ],
+      },
     },
   },
 };
