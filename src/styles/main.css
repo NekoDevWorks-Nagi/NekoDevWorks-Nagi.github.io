@@ -1178,6 +1178,11 @@ body.is-lang-switching .site-footer .container {
   gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
+.work-feature + .work-feature {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid rgba(10, 12, 16, 0.16);
+}
+
 .work-feature-header {
   display: flex;
   flex-wrap: wrap;
@@ -1204,19 +1209,39 @@ body.is-lang-switching .site-footer .container {
   color: rgba(10, 12, 16, 0.65);
 }
 
+.work-feature-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.9rem 2rem;
+}
+
 .work-feature-summary {
   margin: 0;
   font-size: clamp(1rem, 1.5vw, 1.1875rem);
   font-weight: 500;
   line-height: 1.5;
   color: rgba(10, 12, 16, 0.76);
-  max-width: 48ch;
+  max-width: 52ch;
+}
+
+.work-feature-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.work-feature-link {
+  white-space: nowrap;
 }
 
 /* Asymmetric 3-still exhibition grid (Zero borders, pure image planes on Signal Yellow) */
 .work-triptych {
   display: grid;
-  grid-template-columns: minmax(0, 1.92fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2.08fr) minmax(0, 1fr);
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: clamp(0.85rem, 1.8vw, 1.5rem);
 }
@@ -1229,6 +1254,7 @@ body.is-lang-switching .site-footer .container {
   border-radius: 12px;
   overflow: hidden;
   background-color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(10, 12, 16, 0.08);
   cursor: zoom-in;
   will-change: clip-path, transform;
   transition: transform 180ms var(--ease-out-quart);

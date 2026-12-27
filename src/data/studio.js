@@ -4,7 +4,7 @@ export const DEFAULT_LANG = 'en';
 export const STUDIO_COMMON = {
   name: 'NekoDevWorks',
   heroLines: ['WE MAKE', 'WHATEVER', 'WE WANT.'],
-  email: 'nekodevworks@gmail.com',
+  email: 'hi@nekodev.work',
   githubUrl: 'https://github.com/NekoDevWorks-Nagi',
 };
 
@@ -149,6 +149,11 @@ const MEMBER_BASE = [
 ];
 
 const WORK_MEDIA = {
+  flowsplit: [
+    './works/flowsplit-01.jpg',
+    './works/flowsplit-02.jpg',
+    './works/flowsplit-03.jpg',
+  ],
   'blender-brushstroke-rendering': [
     './works/blender-brush-01.jpg',
     './works/blender-brush-02.jpg',
@@ -161,7 +166,7 @@ export const LOCALES = {
     lang: 'en',
     metaTitle: 'NekoDevWorks',
     metaDescription:
-      'NekoDevWorks — An independent collective building software, games, web experiences, and digital experiments.',
+      'NekoDevWorks: An independent collective building software, games, web experiences, and digital experiments.',
     nav: {
       studio: 'Studio',
       philosophy: 'Philosophy',
@@ -234,6 +239,31 @@ export const LOCALES = {
       placeholder: 'Releases will appear here as they ship.',
       closeLightbox: 'Close',
       works: [
+        {
+          id: 'flowsplit',
+          title: 'FlowSplit',
+          medium: 'Web Prototype',
+          summary:
+            'Zero-sum shared-expense ledger with cash-flow Sankey, debt-graph collapse, and a drag-and-drop splitter.',
+          links: [
+            { label: 'Live Demo', href: 'https://flowsplit.nekodev.work/' },
+            { label: 'GitHub', href: 'https://github.com/NekoDevWorks-Nagi/flowsplit' },
+          ],
+          images: [
+            {
+              src: WORK_MEDIA.flowsplit[0],
+              alt: 'FlowSplit cash flow overview showing KPI summary cards and a three-column Sankey diagram in USD',
+            },
+            {
+              src: WORK_MEDIA.flowsplit[1],
+              alt: 'FlowSplit debt graph collapsed from ten pairwise IOUs down to four minimal transfers',
+            },
+            {
+              src: WORK_MEDIA.flowsplit[2],
+              alt: 'FlowSplit drag-and-drop multi-item expense splitter with weighted Hamilton remainder allocation',
+            },
+          ],
+        },
         {
           id: 'blender-brushstroke-rendering',
           title: 'Brushstroke Style Rendering',
@@ -360,6 +390,30 @@ export const LOCALES = {
       closeLightbox: '關閉',
       works: [
         {
+          id: 'flowsplit',
+          title: 'FlowSplit',
+          medium: '網頁互動原型',
+          summary: '多人複式零和分帳原型，結合桑基資金流、債務圖一鍵坍縮與拖曳分攤器。',
+          links: [
+            { label: '線上演示', href: 'https://flowsplit.nekodev.work/' },
+            { label: 'GitHub', href: 'https://github.com/NekoDevWorks-Nagi/flowsplit' },
+          ],
+          images: [
+            {
+              src: WORK_MEDIA.flowsplit[0],
+              alt: 'FlowSplit 資金流向總覽：KPI 摘要卡與三欄式美元桑基圖',
+            },
+            {
+              src: WORK_MEDIA.flowsplit[1],
+              alt: 'FlowSplit 債務圖一鍵坍縮：由 10 筆原始欠款簡化為 4 筆最簡轉帳',
+            },
+            {
+              src: WORK_MEDIA.flowsplit[2],
+              alt: 'FlowSplit 拖曳多子項分攤器：支援加權與最大餘數精確分配',
+            },
+          ],
+        },
+        {
           id: 'blender-brushstroke-rendering',
           title: '基於 Blender 的筆觸風格渲染',
           medium: 'Blender',
@@ -484,6 +538,30 @@ export const LOCALES = {
       placeholder: '作品将在完成后陆续公开。',
       closeLightbox: '关闭',
       works: [
+        {
+          id: 'flowsplit',
+          title: 'FlowSplit',
+          medium: '网页交互原型',
+          summary: '多人复式零和分账原型，结合桑基资金流、债务图一键坍缩与拖拽分摊器。',
+          links: [
+            { label: '在线演示', href: 'https://flowsplit.nekodev.work/' },
+            { label: 'GitHub', href: 'https://github.com/NekoDevWorks-Nagi/flowsplit' },
+          ],
+          images: [
+            {
+              src: WORK_MEDIA.flowsplit[0],
+              alt: 'FlowSplit 资金流向总览：KPI 摘要卡与三栏式美元桑基图',
+            },
+            {
+              src: WORK_MEDIA.flowsplit[1],
+              alt: 'FlowSplit 债务图一键坍缩：由 10 笔原始欠款简化为 4 笔最简转账',
+            },
+            {
+              src: WORK_MEDIA.flowsplit[2],
+              alt: 'FlowSplit 拖拽多子项分摊器：支持加权与最大余数精确分配',
+            },
+          ],
+        },
         {
           id: 'blender-brushstroke-rendering',
           title: '基于 Blender 的笔触风格渲染',

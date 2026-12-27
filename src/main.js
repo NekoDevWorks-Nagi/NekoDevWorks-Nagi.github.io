@@ -180,6 +180,16 @@ function renderWorksSection(locale) {
       if (medEl) medEl.textContent = w.medium || '';
       if (sumEl) sumEl.textContent = w.summary || '';
 
+      if (w.links) {
+        w.links.forEach((link, idx) => {
+          const linkEl = article.querySelector(`.work-feature-link[data-link-idx="${idx}"]`);
+          if (linkEl) {
+            linkEl.textContent = link.label;
+            linkEl.href = link.href;
+          }
+        });
+      }
+
       if (w.images) {
         w.images.forEach((img, idx) => {
           const btn = article.querySelector(`.work-shot[data-img-idx="${idx}"]`);
@@ -197,6 +207,23 @@ function renderWorksSection(locale) {
 
   worksBodyEl.innerHTML = works
     .map((w) => {
+      const linksHtml =
+        w.links && w.links.length
+          ? `<div class="work-feature-links">${w.links
+              .map(
+                (link, idx) =>
+                  `<a class="kinetic-link work-feature-link" href="${link.href}" target="_blank" rel="noopener noreferrer" data-link-idx="${idx}">${link.label}</a>`
+              )
+              .join('')}</div>`
+          : '';
+
+      const metaRowHtml =
+        w.summary || linksHtml
+          ? `<div class="work-feature-meta-row">${
+              w.summary ? `<p class="work-feature-summary">${w.summary}</p>` : ''
+            }${linksHtml}</div>`
+          : '';
+
       const galleryHtml =
         w.images && w.images.length
           ? `<div class="work-triptych">${w.images
@@ -223,7 +250,7 @@ function renderWorksSection(locale) {
             <h3 class="work-feature-title">${w.title}</h3>
             <span class="work-feature-medium">${w.medium || ''}</span>
           </div>
-          ${w.summary ? `<p class="work-feature-summary">${w.summary}</p>` : ''}
+          ${metaRowHtml}
           ${galleryHtml}
         </article>`;
     })
@@ -1139,10 +1166,13 @@ function setupPageMotion(heroScene) {
       gsap.to('.wr-outer', { rotation: 360, svgOrigin: '110 110', duration: 24, repeat: -1, ease: 'none' });
       gsap.to('.wr-inner', { rotation: -360, svgOrigin: '110 110', duration: 16, repeat: -1, ease: 'none' });
 
-      const workShots = document.querySelectorAll('.work-shot');
-      if (workShots.length) {
+      document.querySelectorAll('.work-feature').forEach((feature) => {
+        const shots = feature.querySelectorAll('.work-shot');
+        const imgs = feature.querySelectorAll('.work-shot img');
+        if (!shots.length) return;
+
         gsap.fromTo(
-          workShots,
+          shots,
           { clipPath: 'inset(0% 0% 100% 0%)', autoAlpha: 0.4 },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
@@ -1150,22 +1180,22 @@ function setupPageMotion(heroScene) {
             duration: 0.85,
             ease: 'power4.out',
             stagger: 0.11,
-            scrollTrigger: { trigger: '#works', start: 'top 72%', once: true },
+            scrollTrigger: { trigger: feature, start: 'top 78%', once: true },
           }
         );
 
         gsap.fromTo(
-          '.work-shot img',
+          imgs,
           { scale: 1.09 },
           {
             scale: 1,
             duration: 1.05,
             ease: 'power3.out',
             stagger: 0.11,
-            scrollTrigger: { trigger: '#works', start: 'top 72%', once: true },
+            scrollTrigger: { trigger: feature, start: 'top 78%', once: true },
           }
         );
-      }
+      });
 
       // Masked display title rises across sections
       document.querySelectorAll('.title-inner').forEach((el) => {
